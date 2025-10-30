@@ -1,0 +1,31 @@
+@model IEnumerable<HotelBooking.Models.Room>
+@{
+    ViewData["Title"] = "Rooms";
+}
+
+<h1>Rooms</h1>
+
+<p><a class="btn btn-primary" href="/Rooms/Create">Add Room</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>#</th><th>Room No</th><th>Type</th><th>Price/Night</th><th>Available</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach(var r in Model)
+    {
+        <tr>
+            <td>@r.Id</td>
+            <td>@r.RoomNumber</td>
+            <td>@r.Type</td>
+            <td>@String.Format("{0:C0}", r.PricePerNight)</td>
+            <td>@(r.IsAvailable ? "Yes" : "No")</td>
+            <td>
+                <a class="btn btn-sm btn-info" href="/Rooms/Details/@r.Id">Details</a>
+                <a class="btn btn-sm btn-warning" href="/Rooms/Edit/@r.Id">Edit</a>
+                <a class="btn btn-sm btn-danger" href="/Rooms/Delete/@r.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

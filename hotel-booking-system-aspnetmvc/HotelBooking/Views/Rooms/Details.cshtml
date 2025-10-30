@@ -1,0 +1,16 @@
+@model HotelBooking.Models.Room
+@{
+    ViewData["Title"] = "Room Details";
+}
+
+<h2>Details</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">Id</dt><dd class="col-sm-10">@Model.Id</dd>
+    <dt class="col-sm-2">Room Number</dt><dd class="col-sm-10">@Model.RoomNumber</dd>
+    <dt class="col-sm-2">Type</dt><dd class="col-sm-10">@Model.Type</dd>
+    <dt class="col-sm-2">Price Per Night</dt><dd class="col-sm-10">@String.Format("{0:C0}", Model.PricePerNight)</dd>
+    <dt class="col-sm-2">Available</dt><dd class="col-sm-10">@(Model.IsAvailable ? "Yes" : "No")</dd>
+</dl>
+
+<a class="btn btn-secondary" href="/Rooms">Back</a>

@@ -1,0 +1,18 @@
+@model HotelBooking.Models.Booking
+@{
+    ViewData["Title"] = "Booking Details";
+}
+
+<h2>Details</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">Id</dt><dd class="col-sm-10">@Model.Id</dd>
+    <dt class="col-sm-2">Guest</dt><dd class="col-sm-10">@Model.GuestName</dd>
+    <dt class="col-sm-2">Email</dt><dd class="col-sm-10">@Model.GuestEmail</dd>
+    <dt class="col-sm-2">Room Id</dt><dd class="col-sm-10">@Model.RoomId</dd>
+    <dt class="col-sm-2">Check-In</dt><dd class="col-sm-10">@Model.CheckIn.ToShortDateString()</dd>
+    <dt class="col-sm-2">Check-Out</dt><dd class="col-sm-10">@Model.CheckOut.ToShortDateString()</dd>
+    <dt class="col-sm-2">Total Price</dt><dd class="col-sm-10">@String.Format("{0:C0}", Model.TotalPrice)</dd>
+</dl>
+
+<a class="btn btn-secondary" href="/Bookings">Back</a>

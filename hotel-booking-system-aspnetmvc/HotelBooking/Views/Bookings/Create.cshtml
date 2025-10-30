@@ -1,0 +1,45 @@
+@model HotelBooking.Models.Booking
+@{
+    ViewData["Title"] = "Create Booking";
+    var rooms = ViewBag.Rooms as List<HotelBooking.Models.Room>;
+}
+
+<h2>Create Booking</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Guest Name</label>
+        <input asp-for="GuestName" class="form-control" />
+        <span asp-validation-for="GuestName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Guest Email</label>
+        <input asp-for="GuestEmail" class="form-control" />
+        <span asp-validation-for="GuestEmail" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Room</label>
+        <select asp-for="RoomId" class="form-select">
+            <option value="">-- Select Room --</option>
+            @foreach(var r in rooms)
+            {
+                <option value="@r.Id">@r.RoomNumber - @r.Type (@String.Format("{0:C0}", r.PricePerNight))</option>
+            }
+        </select>
+        <span asp-validation-for="RoomId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Check-In</label>
+        <input asp-for="CheckIn" class="form-control" type="date" />
+        <span asp-validation-for="CheckIn" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Check-Out</label>
+        <input asp-for="CheckOut" class="form-control" type="date" />
+        <span asp-validation-for="CheckOut" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Book</button>
+    <a class="btn btn-secondary" href="/Bookings">Cancel</a>
+</form>
+
+<partial name="_ValidationScriptsPartial" />

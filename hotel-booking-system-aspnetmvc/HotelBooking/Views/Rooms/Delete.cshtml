@@ -1,0 +1,14 @@
+@model HotelBooking.Models.Room
+@{
+    ViewData["Title"] = "Delete Room";
+}
+
+<h2>Delete</h2>
+
+<p>Are you sure you want to delete <strong>@Model.RoomNumber</strong>?</p>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" href="/Rooms">Cancel</a>
+</form>

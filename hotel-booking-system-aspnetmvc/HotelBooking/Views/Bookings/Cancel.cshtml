@@ -1,0 +1,14 @@
+@model HotelBooking.Models.Booking
+@{
+    ViewData["Title"] = "Cancel Booking";
+}
+
+<h2>Cancel Booking</h2>
+
+<p>Are you sure you want to cancel booking for <strong>@Model.GuestName</strong>?</p>
+
+<form asp-action="CancelConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Yes, Cancel</button>
+    <a class="btn btn-secondary" href="/Bookings">No, Back</a>
+</form>
